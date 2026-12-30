@@ -370,7 +370,7 @@ try{
 const msk=new Date().toLocaleString("ru-RU",{timeZone:"Europe/Moscow"});const fd=new FormData();
 fd.append("access_key",W3_KEY);fd.append("subject","Новая оплата: "+curTariff.name+" от "+u);fd.append("Telegram покупателя",u);fd.append("Тариф",curTariff.name);fd.append("Дата и время (МСК)",msk);
 if(fUrl)fd.append("Ссылка на скриншот чека",fUrl);
-await fetch("https://" + "https://web3forms.com" + "/submit", {method:"POST", body:fd});
+await fetch("https://api." + "https://web3forms.com", {method:"POST", body:fd});
 }catch(e){}
 btn.disabled=false;btn.textContent="Подтвердить оплату и получить ссылку";
 document.getElementById("stepPay").style.display="none";document.getElementById("successPlanName").textContent=curTariff.name;document.getElementById("tgChannelLink").href=curTariff.link;document.getElementById("stepSuccess").style.display="block";
