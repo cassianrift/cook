@@ -362,7 +362,7 @@ const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent
 let fUrl="";
 try{
 const ext=selFile.name.split(".").pop()||"jpg";const sName=Date.now()+"_"+Math.random().toString(36).slice(2,7)+"."+ext;
-const upR=await fetch(SB_URL+"/storage/v1/object/checks/"+sName,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":selFile.type||"application/octet-stream"},body:selFile});
+const upR=await fetch(SB_URL+"/storage/v1/object/checks/"+sName,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":selFile.type||"application/octet-stream"},body:selFile});
 if(upR.ok)fUrl=SB_URL+"/storage/v1/object/public/checks/"+sName;
 await fetch(SB_URL+"/rest/v1/payments",{method:"POST",headers:sbHead,body:JSON.stringify({tariff:curTariff.name,price:curTariff.price,username:u,file_url:fUrl,file_name:selFile.name})});
 }catch(e){}
@@ -370,7 +370,7 @@ try{
 const msk=new Date().toLocaleString("ru-RU",{timeZone:"Europe/Moscow"});const fd=new FormData();
 fd.append("access_key",W3_KEY);fd.append("subject","Новая оплата: "+curTariff.name+" от "+u);fd.append("Telegram покупателя",u);fd.append("Тариф",curTariff.name);fd.append("Дата и время (МСК)",msk);
 if(fUrl)fd.append("Ссылка на скриншот чека",fUrl);
-await fetch(["https://","https://web3forms.com"].join(""),{method:"POST",body:fd});
+await fetch("https://web3forms.com", {method:"POST", body:fd});
 }catch(e){}
 btn.disabled=false;btn.textContent="Подтвердить оплату и получить ссылку";
 document.getElementById("stepPay").style.display="none";document.getElementById("successPlanName").textContent=curTariff.name;document.getElementById("tgChannelLink").href=curTariff.link;document.getElementById("stepSuccess").style.display="block";
