@@ -263,7 +263,7 @@ t100:{name:"COOK — Пробник (20 ГБ)",price:"100 ₽",link:["https://",
 t250:{name:"COOK PLUS — Базовый (200 ГБ)",price:"250 ₽",link:["https://","t.me/+ca47-nfrsfEzY2Ey"].join("")},
 t500:{name:"COOK PREMIUM — Максимальный (500 ГБ)",price:"500 ₽",link:["https://","t.me/+BC7Vnl7ymKw1NjBi"].join("")}
 };
-const sbHead = {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"};
+const sbHead = {"apikey":SB_KEY,"Content-Type":"application/json"};
 (async function(){
 try{
 if(!sessionStorage.getItem("cook_v")){
@@ -370,7 +370,7 @@ try{
 const msk=new Date().toLocaleString("ru-RU",{timeZone:"Europe/Moscow"});const fd=new FormData();
 fd.append("access_key",W3_KEY);fd.append("subject","Новая оплата: "+curTariff.name+" от "+u);fd.append("Telegram покупателя",u);fd.append("Тариф",curTariff.name);fd.append("Дата и время (МСК)",msk);
 if(fUrl)fd.append("Ссылка на скриншот чека",fUrl);
-await fetch("https://web3forms.com", {method:"POST", body:fd});
+await fetch("https://" + "https://web3forms.com" + "/submit", {method:"POST", body:fd});
 }catch(e){}
 btn.disabled=false;btn.textContent="Подтвердить оплату и получить ссылку";
 document.getElementById("stepPay").style.display="none";document.getElementById("successPlanName").textContent=curTariff.name;document.getElementById("tgChannelLink").href=curTariff.link;document.getElementById("stepSuccess").style.display="block";
