@@ -140,3 +140,241 @@ h1{font-size:clamp(26px,5vw,42px);font-weight:800;line-height:1.2;margin-bottom:
 <div class="plan-name">COOK PREMIUM — Максимальный</div>
 <div class="plan-volume">500 ГБ интересного контента</div>
 <div class="plan-price">500 ₽ <span>/ навсегда</span></div>
+<ul class="plan-desc">
+<li>Полный архив: сотни редких материалов и полных коллекций</li>
+<li>Максимальное качество и топовые подборки</li>
+<li>Бессрочный доступ ко всей базе навсегда</li>
+</ul>
+<button type="button" class="btn btn-outline" onclick="openPayment('t500')">Выбрать за 500 ₽</button>
+</div>
+</div>
+<div class="bottom-nav">
+<button type="button" class="btn btn-outline" style="max-width:300px" onclick="switchTab('examples')">👀 Посмотреть пример контента</button>
+</div>
+</section>
+
+<section id="secExamples" style="display:none">
+<h2 class="section-title">Примеры материалов из закрытых каналов</h2>
+<p class="subtitle" style="text-align:center;margin-bottom:28px">Нажмите на любое превью ниже, чтобы снять размытие и запустить воспроизведение</p>
+<div class="grid">
+<div class="video-card">
+<div class="video-wrap blurred" id="wrap1">
+<video id="vid1" src="video1.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" onerror="showVidErr(1)"></video>
+<div class="blur-overlay" id="ov1" onclick="playSample(1)"><div class="play-circle">▶</div><span style="font-weight:700;font-size:14px">Нажмите для просмотра</span></div>
+</div>
+<div class="video-caption"><span>Пример №1</span><span style="color:var(--mut);font-size:13px">HD качество</span></div>
+<div class="video-err" id="err1">Файл video1.mp4 не загружен или не поддерживается браузером.</div>
+</div>
+
+<div class="video-card">
+<div class="video-wrap blurred" id="wrap2">
+<video id="vid2" src="video2.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" onerror="showVidErr(2)"></video>
+<div class="blur-overlay" id="ov2" onclick="playSample(2)"><div class="play-circle">▶</div><span style="font-weight:700;font-size:14px">Нажмите для просмотра</span></div>
+</div>
+<div class="video-caption"><span>Пример №2</span><span style="color:var(--mut);font-size:13px">HD качество</span></div>
+<div class="video-err" id="err2">Файл video2.mp4 не загружен или не поддерживается браузером.</div>
+</div>
+
+<div class="video-card">
+<div class="video-wrap blurred" id="wrap3">
+<video id="vid3" src="video3.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" onerror="showVidErr(3)"></video>
+<div class="blur-overlay" id="ov3" onclick="playSample(3)"><div class="play-circle">▶</div><span style="font-weight:700;font-size:14px">Нажмите для просмотра</span></div>
+</div>
+<div class="video-caption"><span>Пример №3</span><span style="color:var(--mut);font-size:13px">HD качество</span></div>
+<div class="video-err" id="err3">Файл video3.mp4 не загружен или не поддерживается браузером.</div>
+</div>
+</div>
+<div class="bottom-nav">
+<button type="button" class="btn" style="max-width:300px" onclick="switchTab('tariffs')">Перейти к выбору тарифа</button>
+</div>
+</section>
+</main>
+
+<div class="modal-overlay" id="paymentModal">
+<div class="modal">
+<button type="button" class="close-btn" onclick="closePayment()">&times;</button>
+<div id="stepPay">
+<h3 id="modalTitle" style="font-size:20px;margin-bottom:4px">Оплата тарифа</h3>
+<p style="color:var(--mut);font-size:13px">Переведите сумму по номеру карты, укажите ваш Telegram и прикрепите чек</p>
+<div class="pay-box">
+<div class="pay-row"><span style="color:var(--mut)">Сумма к переводу:</span><strong id="modalPrice" style="font-size:17px;color:#fff">100 ₽</strong></div>
+<div class="pay-row"><span style="color:var(--mut)">Банк получателя:</span><strong>Яндекс Банк</strong></div>
+<div class="pay-row" style="margin-top:12px"><span style="color:var(--mut)">Номер карты:</span><button type="button" class="copy-btn" id="copyBtn" onclick="copyCard()">2204 3103 1271 0703 📋</button></div>
+</div>
+<div class="input-group">
+<div class="input-label"><span>Ваш @username в Telegram</span><button type="button" class="why-btn" onclick="toggleWhy()">Зачем?</button><span>:</span></div>
+<div class="why-box" id="whyBox">Ваш @username заносится в базу оплативших участников. При плановой проверке канала администратор сверяет подписчиков с этой базой — так ваш доступ останется подтверждённым и вас случайно не удалят из канала.</div>
+<input type="text" id="tgUser" class="text-input" placeholder="@username">
+</div>
+<label class="upload-area" for="checkFile">
+<div style="font-weight:600;font-size:14px">📎 Нажмите, чтобы прикрепить чек</div>
+<div class="file-status" id="fileStatus">Скриншот (JPG, PNG) или PDF из банка (до 5 МБ)</div>
+<input type="file" id="checkFile" accept="image/*,.pdf" onchange="handleFileSelect(this)">
+</label>
+<div class="error-msg" id="errorMsg">Укажите ваш @username и прикрепите файл чека.</div>
+<button type="button" class="btn" id="submitBtn" onclick="submitCheck()">Подтвердить оплату и получить ссылку</button>
+</div>
+<div class="success-box" id="stepSuccess">
+<div class="success-icon">✓</div>
+<h3 style="font-size:22px;margin-bottom:8px">Чек отправлен!</h3>
+<p style="color:var(--mut);font-size:14px">Ваш бессрочный доступ к тарифу <strong id="successPlanName" style="color:#fff"></strong> открыт. Нажмите кнопку ниже, чтобы перейти в закрытый канал Telegram:</p>
+<a href="#" id="tgChannelLink" target="_blank" class="btn tg-btn">Перейти в закрытый канал Telegram</a>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay" id="adminModal">
+<div class="modal modal-wide" style="max-width:420px" id="adminLoginBox">
+<button type="button" class="close-btn" onclick="closeAdmin()">&times;</button>
+<h3 style="font-size:20px;margin-bottom:14px">🔐 Вход для разработчика</h3>
+<input type="password" id="adminPass" class="text-input" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')checkAdminPass()">
+<div class="error-msg" id="adminErr" style="margin-top:8px">Неверный пароль</div>
+<button type="button" class="btn" style="margin-top:14px" onclick="checkAdminPass()">Войти в панель</button>
+</div>
+<div class="modal modal-wide" id="adminPanelBox" style="display:none">
+<button type="button" class="close-btn" onclick="closeAdmin()">&times;</button>
+<div style="display:flex;justify-content:space-between;align-items:center;padding-right:30px;flex-wrap:wrap;gap:10px">
+<h3 style="font-size:20px">Панель разработчика COOK</h3>
+<button type="button" class="copy-btn" onclick="loadAdminData()">🔄 Обновить</button>
+</div>
+<div class="admin-tabs">
+<button type="button" class="admin-tab active" id="aTabStats" onclick="switchAdminTab('stats')">📊 Посещения</button>
+<button type="button" class="admin-tab" id="aTabChecks" onclick="switchAdminTab('checks')">🧾 Чеки клиентов</button>
+</div>
+<div id="aSecStats">
+<div class="stat-grid">
+<div class="stat-card"><div style="color:var(--mut);font-size:13px">Всего посещений сайта</div><div class="stat-num" id="statViews">—</div></div>
+<div class="stat-card"><div style="color:var(--mut);font-size:13px">Загружено чеков в базу</div><div class="stat-num" id="statChecks">—</div></div>
+</div>
+</div>
+<div id="aSecChecks" style="display:none">
+<div class="checks-list" id="checksList"><div style="color:var(--mut);font-size:14px">Загрузка данных...</div></div>
+</div>
+</div>
+</div>
+
+<script>
+const SB_URL = ["https://","ydtzjukqpihigwzkpdto.supabase.co"].join("");
+const SB_KEY = "sb_publishable_okhoLDDG9Lk3h7kbkeRSRg_bk_KlMeZ";
+const W3_KEY = "010c4e39-34e6-4931-8a66-6f6a18559844";
+const ADM_PASS = "0372";
+const TARIFFS = {
+t100:{name:"COOK — Пробник (20 ГБ)",price:"100 ₽",link:["https://","t.me/+F-TrKDDNgPgyODNi"].join("")},
+t250:{name:"COOK PLUS — Базовый (200 ГБ)",price:"250 ₽",link:["https://","t.me/+ca47-nfrsfEzY2Ey"].join("")},
+t500:{name:"COOK PREMIUM — Максимальный (500 ГБ)",price:"500 ₽",link:["https://","t.me/+BC7Vnl7ymKw1NjBi"].join("")}
+};
+const sbHead = {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"};
+(async function(){
+try{
+if(!sessionStorage.getItem("cook_v")){
+await fetch(SB_URL+"/rest/v1/rpc/increment_views",{method:"POST",headers:sbHead});
+sessionStorage.setItem("cook_v","1");
+}
+}catch(e){}
+})();
+let sClicks=0,sTimer=null;
+document.getElementById("secretTrigger").addEventListener("click",function(){
+sClicks++;clearTimeout(sTimer);sTimer=setTimeout(function(){sClicks=0},2500);
+if(sClicks>=5){
+sClicks=0;document.getElementById("adminPass").value="";document.getElementById("adminErr").style.display="none";
+document.getElementById("adminLoginBox").style.display="block";document.getElementById("adminPanelBox").style.display="none";
+document.getElementById("adminModal").classList.add("active");
+}
+});
+function closeAdmin(){document.getElementById("adminModal").classList.remove("active")}
+function checkAdminPass(){
+if(document.getElementById("adminPass").value===ADM_PASS){
+document.getElementById("adminLoginBox").style.display="none";document.getElementById("adminPanelBox").style.display="block";loadAdminData();
+}else{document.getElementById("adminErr").style.display="block"}
+}
+function switchAdminTab(t){
+document.getElementById("aTabStats").classList.toggle("active",t==="stats");
+document.getElementById("aTabChecks").classList.toggle("active",t==="checks");
+document.getElementById("aSecStats").style.display=t==="stats"?"block":"none";
+document.getElementById("aSecChecks").style.display=t==="checks"?"block":"none";
+}
+async function loadAdminData(){
+try{
+const vR=await fetch(SB_URL+"/rest/v1/visits?id=eq.1&select=total_views",{headers:sbHead});
+const vD=await vR.json();
+document.getElementById("statViews").textContent=(vD&&vD[0])?vD[0].total_views:0;
+const pR=await fetch(SB_URL+"/rest/v1/payments?select=*&order=created_at.desc",{headers:sbHead});
+const pD=await pR.json();
+document.getElementById("statChecks").textContent=Array.isArray(pD)?pD.length:0;
+const list=document.getElementById("checksList");
+if(!Array.isArray(pD)||pD.length===0){list.innerHTML='<div style="color:var(--mut);font-size:14px">Пока нет загруженных чеков.</div>';return}
+list.innerHTML=pD.map(function(it){
+const dt=new Date(it.created_at).toLocaleString("ru-RU",{timeZone:"Europe/Moscow"});
+const u=it.username.replace("@","");
+const tgHref=["https://","t.me/",u].join("");
+const btnV=it.file_url?'<a href="'+it.file_url+'" target="_blank" class="sm-btn btn-view">👁 Открыть чек</a>':'';
+return '<div class="check-item"><div><div style="font-weight:700;font-size:15px"><a href="'+tgHref+'" target="_blank" style="color:#24A1DE;text-decoration:none">'+it.username+'</a> — <span style="color:#ff4d57">'+it.tariff+'</span></div><div style="color:var(--mut);font-size:12.5px;margin-top:3px">📅 '+dt+' (МСК) • Файл: '+(it.file_name||"чек")+'</div></div><div class="check-actions">'+btnV+'<button type="button" class="sm-btn btn-del" onclick="deleteCheck('+it.id+')">Удалить</button></div></div>';
+}).join("");
+}catch(e){document.getElementById("checksList").innerHTML='<div style="color:#ff4d57;font-size:14px">Ошибка загрузки базы.</div>'}
+}
+async function deleteCheck(id){
+if(!confirm("Удалить эту запись?"))return;
+await fetch(SB_URL+"/rest/v1/payments?id=eq."+id,{method:"DELETE",headers:sbHead});loadAdminData();
+}
+function switchTab(tab){
+document.getElementById("secTariffs").style.display=tab==="tariffs"?"block":"none";
+document.getElementById("secExamples").style.display=tab==="examples"?"block":"none";
+document.getElementById("tabBtnTariffs").classList.toggle("active",tab==="tariffs");
+document.getElementById("tabBtnExamples").classList.toggle("active",tab==="examples");
+if(tab!=="examples"){for(let i=1;i<=3;i++){const v=document.getElementById("vid"+i);if(v)v.pause()}}
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function playSample(n){
+for(let i=1;i<=3;i++){if(i!==n){const o=document.getElementById("vid"+i);if(o)o.pause()}}
+document.getElementById("wrap"+n).classList.remove("blurred");
+document.getElementById("ov"+n).classList.add("hidden");
+document.getElementById("vid"+n).play().catch(function(){});
+}
+function showVidErr(n){
+document.getElementById("wrap"+n).classList.remove("blurred");
+document.getElementById("ov"+n).classList.add("hidden");
+document.getElementById("err"+n).style.display="block";
+}
+let curTariff=null,selFile=null;
+function openPayment(k){
+curTariff=TARIFFS[k];selFile=null;
+document.getElementById("checkFile").value="";document.getElementById("tgUser").value="";document.getElementById("whyBox").style.display="none";
+document.getElementById("fileStatus").textContent="Скриншот (JPG, PNG) или PDF из банка (до 5 МБ)";document.getElementById("fileStatus").style.color="#9ca3af";
+document.getElementById("errorMsg").style.display="none";document.getElementById("modalTitle").textContent=curTariff.name;document.getElementById("modalPrice").textContent=curTariff.price;
+document.getElementById("stepPay").style.display="block";document.getElementById("stepSuccess").style.display="none";document.getElementById("paymentModal").classList.add("active");
+}
+function closePayment(){document.getElementById("paymentModal").classList.remove("active")}
+function toggleWhy(){const b=document.getElementById("whyBox");b.style.display=b.style.display==="block"?"none":"block"}
+function copyCard(){
+navigator.clipboard.writeText("2204310312710703");const b=document.getElementById("copyBtn");b.textContent="Скопировано! ✓";
+setTimeout(function(){b.textContent="2204 3103 1271 0703 📋"},2000);
+}
+function handleFileSelect(inp){
+if(inp.files&&inp.files[0]){
+selFile=inp.files[0];const s=document.getElementById("fileStatus");s.textContent="Выбран файл: "+selFile.name;s.style.color="#10b981";document.getElementById("errorMsg").style.display="none";
+}
+}
+async function submitCheck(){
+let u=document.getElementById("tgUser").value.trim();const err=document.getElementById("errorMsg");
+if(!u||u.length<2||!selFile){err.textContent="Укажите ваш @username в Telegram и прикрепите файл чека.";err.style.display="block";return}
+if(!u.startsWith("@"))u="@"+u;
+const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent="Отправка чека...";
+let fUrl="";
+try{
+const ext=selFile.name.split(".").pop()||"jpg";const sName=Date.now()+"_"+Math.random().toString(36).slice(2,7)+"."+ext;
+const upR=await fetch(SB_URL+"/storage/v1/object/checks/"+sName,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":selFile.type||"application/octet-stream"},body:selFile});
+if(upR.ok)fUrl=SB_URL+"/storage/v1/object/public/checks/"+sName;
+await fetch(SB_URL+"/rest/v1/payments",{method:"POST",headers:sbHead,body:JSON.stringify({tariff:curTariff.name,price:curTariff.price,username:u,file_url:fUrl,file_name:selFile.name})});
+}catch(e){}
+try{
+const msk=new Date().toLocaleString("ru-RU",{timeZone:"Europe/Moscow"});const fd=new FormData();
+fd.append("access_key",W3_KEY);fd.append("subject","Новая оплата: "+curTariff.name+" от "+u);fd.append("Telegram покупателя",u);fd.append("Тариф",curTariff.name);fd.append("Дата и время (МСК)",msk);
+if(fUrl)fd.append("Ссылка на скриншот чека",fUrl);
+await fetch(["https://","https://web3forms.com"].join(""),{method:"POST",body:fd});
+}catch(e){}
+btn.disabled=false;btn.textContent="Подтвердить оплату и получить ссылку";
+document.getElementById("stepPay").style.display="none";document.getElementById("successPlanName").textContent=curTariff.name;document.getElementById("tgChannelLink").href=curTariff.link;document.getElementById("stepSuccess").style.display="block";
+}
+</script>
+</body>
+</html>
