@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COOK — Закрытый архив интересного контента в Telegram</title>
+    <style>
+        :root {
+            --bg: #0b0d13;
+            --card: #151924;
+            --card-hover: #1c2230;
+            --accent: #e50914;
+            --accent-hover: #ff1f2c;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --border: #262c3d;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 56px 20px 36px;
+            background: radial-gradient(circle at top, rgba(229, 9, 20, 0.18), transparent 65%);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(229, 9, 20, 0.15);
+            color: #ff4d57;
+            border: 1px solid rgba(229, 9, 20, 0.35);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: 0.4px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 5vw, 42px);
+            font-weight: 800;
+            line-height: 1.18;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(15px, 2.5vw, 18px);
+            max-width: 640px;
+            margin: 0 auto 28px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .feature-pill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        /* Навигация вкладок */
+        .nav-tabs {
+            display: inline-flex;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 5px;
+            gap: 6px;
+        }
+
+        .nav-tab {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            color: #fff;
+        }
+
+        .nav-tab.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+        .tab-section.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin: 12px 0 32px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .plan-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            border-color: #3b445e;
+            background: var(--card-hover);
+        }
+
+        .plan-card.popular {
+            border: 2px solid var(--accent);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 99px;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .plan-volume {
+            color: #ff4d57;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .plan-price {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .plan-desc {
+            list-style: none;
+            color: #d1d5db;
+            font-size: 14px;
+            margin-bottom: 26px;
+            flex-grow: 1;
+        }
+
+        .plan-desc li {
+            margin-bottom: 10px;
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .plan-desc li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: #222838;
+        }
+
+        .bottom-example-cta {
+            text-align: center;
+            margin-top: 38px;
+        }
+
+        .bottom-example-btn {
+            width: auto;
+            min-width: 240px;
+            padding: 13px 28px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: #fff;
+        }
+
+        .bottom-example-btn:hover {
+            background: #222838;
+            border-color: #4b5563;
+        }
+
+        /* Секция примеров видео */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .video-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #07090d;
+            overflow: hidden;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: blur(22px) brightness(0.65);
+            transform: scale(1.08);
+            transition: filter 0.35s ease, transform 0.35s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .video-wrapper.unblurred video {
+            filter: none;
+            transform: scale(1);
+        }
+
+        .blur-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 13, 19, 0.35);
+            cursor: pointer;
+            z-index: 5;
+            padding: 16px;
+            text-align: center;
+            transition: opacity 0.25s ease;
+        }
+
+        .video-wrapper.unblurred .blur-overlay {
+            display: none;
+        }
+
+        .play-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.45);
+            transition: transform 0.2s ease;
+        }
+
+        .blur-overlay:hover .play-circle {
+            transform: scale(1.08);
+        }
+
+        .blur-hint {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-info {
+            padding: 16px 18px;
+        }
+
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .video-status {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .video-status.error {
+            color: #ff4d57;
+            margin-top: 4px;
+        }
+
+        /* Модальное окно оплаты */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 460px;
+            width: 100%;
+            padding: 26px 24px;
+            position: relative;
+            animation: fadeIn 0.2s ease;
+            margin: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        .pay-box {
+            background: #0e1118;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 14px 0;
+        }
+
+        .pay-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .pay-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .copy-phone {
+            background: #1f2636;
+            border: 1px solid #323c54;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin: 12px 0;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .why-btn {
+            background: rgba(229, 9, 20, 0.16);
+            color: #ff4d57;
+            border: 1px solid rgba(229, 9, 20, 0.4);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .why-btn:hover {
+            background: rgba(229, 9, 20, 0.28);
+        }
+
+        .why-note {
+            display: none;
+            background: #10141f;
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            color: #d1d5db;
+            margin-bottom: 8px;
+            line-height: 1.45;
+        }
+
+        .why-note.open {
+            display: block;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #0e1118;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--accent);
+        }
+
+        .upload-area {
+            border: 2px dashed #364059;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin: 14px 0;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            display: block;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .file-status {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .error-msg {
+            color: #ff4d57;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .success-icon {
+            width: 54px;
+            height: 54px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 14px;
+        }
+
+        .tg-btn {
+            background: #24A1DE;
+            margin-top: 16px;
+        }
+
+        .tg-btn:hover {
+            background: #1d8ec4;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge">ЗАКРЫТЫЙ АРХИВ В TELEGRAM</div>
+        <h1>Эксклюзивный и интересный контент в высоком качестве без ежемесячной подписки</h1>
+        <p class="subtitle">
+            Оплатите доступ один раз и получите прямую бессрочную ссылку на закрытый Telegram-канал с отобранной библиотекой материалов.
+        </p>
+        <div class="features">
+            <div class="feature-pill">⚡ Мгновенная выдача ссылки</div>
+            <div class="feature-pill">♾ Доступ остаётся навсегда</div>
+            <div class="feature-pill">🔥 Отборный контент</div>
+        </div>
+
+        <div class="nav-tabs">
+            <button type="button" class="nav-tab active" id="tabBtnTariffs" onclick="switchTab('tariffs')">Тарифы</button>
+            <button type="button" class="nav-tab" id="tabBtnExamples" onclick="switchTab('examples')">Пример</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Вкладка Тарифы -->
+    <section id="sectionTariffs" class="tab-section active">
+        <h2 class="section-title">Выберите подходящий тариф</h2>
+
+        <div class="grid">
+            <div class="plan-card">
+                <div class="plan-name">COOK — Пробник</div>
+                <div class="plan-volume">20 ГБ интересного контента</div>
+                <div class="plan-price">100 ₽ <span>/ навсегда</span></div>
+                <ul class="plan-desc">
+                    <li>Стартовая подборка самых ярких материалов</li>
+                    <li>Удобный просмотр прямо в Telegram</li>
+                    <li>Бессрочный доступ без продлений</li>
+                </ul>
+                <button type="button" class="btn btn-outline" onclick="openPayment('t100')">Выбрать за 100 ₽</button>
+            </div>
+
+            <div class="plan-card popular">
+                <div class="popular-tag">Популярный выбор</div>
+                <div class="plan-name">COOK PLUS — Базовый</div>
+                <div class="plan-volume">200 ГБ интересного контента</div>
+                <div class="plan-price">250 ₽ <span>/ навсегда</span></div>
+                <ul class="plan-desc">
+                    <li>В 10 раз больше эксклюзивных выпусков и подборок</li>
+                    <li>Высокое разрешение и быстрая загрузка</li>
+                    <li>Бессрочный доступ без ежемесячных списаний</li>
+                </ul>
+                <button type="button" class="btn" onclick="openPayment('t250')">Выбрать за 250 ₽</button>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-name">COOK PREMIUM — Максимальный</div>
+                <div class="plan-volume">500 ГБ интересного контента</div>
+                <div class="plan-price">500 ₽ <span>/ навсегда</span></div>
+                <ul class="plan-desc">
+                    <li>Полный архив: сотни редких материалов и полных коллекций</li>
+                    <li>Максимальное качество и топовые подборки</li>
+                    <li>Бессрочный доступ ко всей базе навсегда</li>
+                </ul>
+                <button type="button" class="btn btn-outline" onclick="openPayment('t500')">Выбрать за 500 ₽</button>
+            </div>
+        </div>
+
+        <div class="bottom-example-cta">
+            <button type="button" class="btn bottom-example-btn" onclick="switchTab('examples')">🎬 Посмотреть пример контента</button>
+        </div>
+    </section>
+
+    <!-- Вкладка Пример -->
+    <section id="sectionExamples" class="tab-section">
+        <h2 class="section-title">Примеры материалов из архива</h2>
+
+        <div class="examples-grid">
+            <!-- Видео 1 -->
+            <div class="video-card">
+                <div class="video-wrapper" id="wrap1" oncontextmenu="return false;">
+                    <video id="vid1" src="video1.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false;" onerror="handleVideoError(1)"></video>
+                    <div class="blur-overlay" onclick="revealAndPlay(1)">
+                        <div class="play-circle">▶</div>
+                        <div class="blur-hint">Нажмите, чтобы снять блюр и смотреть</div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Пример №1</div>
+                    <div class="video-status" id="status1">Закрыто размытием до нажатия</div>
+                </div>
+            </div>
+
+            <!-- Видео 2 -->
+            <div class="video-card">
+                <div class="video-wrapper" id="wrap2" oncontextmenu="return false;">
+                    <video id="vid2" src="video2.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false;" onerror="handleVideoError(2)"></video>
+                    <div class="blur-overlay" onclick="revealAndPlay(2)">
+                        <div class="play-circle">▶</div>
+                        <div class="blur-hint">Нажмите, чтобы снять блюр и смотреть</div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Пример №2</div>
+                    <div class="video-status" id="status2">Закрыто размытием до нажатия</div>
+                </div>
+            </div>
+
+            <!-- Видео 3 -->
+            <div class="video-card">
+                <div class="video-wrapper" id="wrap3" oncontextmenu="return false;">
+                    <video id="vid3" src="video3.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false;" onerror="handleVideoError(3)"></video>
+                    <div class="blur-overlay" onclick="revealAndPlay(3)">
+                        <div class="play-circle">▶</div>
+                        <div class="blur-hint">Нажмите, чтобы снять блюр и смотреть</div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Пример №3</div>
+                    <div class="video-status" id="status3">Закрыто размытием до нажатия</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-example-cta">
+            <button type="button" class="btn bottom-example-btn" onclick="switchTab('tariffs')">← Вернуться к выбору тарифа</button>
+        </div>
+    </section>
+</main>
+
+<!-- Модальное окно оплаты -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+        <button type="button" class="close-btn" onclick="closePayment()">&times;</button>
+
+        <div id="stepPay">
+            <h3 id="modalTitle" style="font-size: 20px; margin-bottom: 4px;">Оплата тарифа</h3>
+            <p style="color: var(--muted); font-size: 13px;">Переведите сумму по номеру карты, укажите ваш Telegram и прикрепите чек</p>
+
+            <div class="pay-box">
+                <div class="pay-row">
+                    <span style="color: var(--muted);">Сумма к переводу:</span>
+                    <strong id="modalPrice" style="font-size: 17px; color: #fff;">100 ₽</strong>
+                </div>
+                <div class="pay-row">
+                    <span style="color: var(--muted);">Банк получателя:</span>
+                    <strong>Яндекс Банк</strong>
+                </div>
+                <div class="pay-row">
+                    <span style="color: var(--muted);">Номер карты:</span>
+                    <button type="button" class="copy-phone" id="copyBtn" onclick="copyCard()">2204 3103 1271 0703 📋</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="tgUser">
+                    <span>Ваш @username в Telegram</span>
+                    <button type="button" class="why-btn" onclick="toggleWhy()">Зачем?</button>
+                    <span>:</span>
+                </label>
+                <div class="why-note" id="whyNote">
+                    Ваш @username заносится в базу оплативших участников. При плановой проверке канала администратор сверяет подписчиков с этой базой — так ваш доступ останется подтверждённым и вас случайно не удалят из канала.
+                </div>
+                <input type="text" id="tgUser" class="text-input" placeholder="@username">
+            </div>
+
+            <label class="upload-area" for="checkFile">
+                <div style="font-weight: 600; font-size: 14px;">📎 Нажмите, чтобы прикрепить чек</div>
+                <div class="file-status" id="fileStatus">Скриншот (JPG, PNG) или PDF из банка</div>
+                <input type="file" id="checkFile" accept="image/*,.pdf" onchange="handleFileSelect(this)">
+            </label>
+
+            <div class="error-msg" id="errorMsg">Укажите ваш @username и прикрепите файл чека.</div>
+
+            <button type="button" class="btn" id="submitBtn" onclick="submitCheck()">Подтвердить оплату и получить ссылку</button>
+        </div>
+
+        <div class="success-box" id="stepSuccess">
+            <div class="success-icon">✓</div>
+            <h3 style="font-size: 22px; margin-bottom: 8px;">Оплата принята!</h3>
+            <p style="color: var(--muted); font-size: 14px;">
+                Ваш бессрочный доступ к тарифу <strong id="successPlanName" style="color: #fff;"></strong> открыт. Нажмите кнопку ниже, чтобы перейти в закрытый канал Telegram:
+            </p>
+            <a href="#" id="tgChannelLink" target="_blank" class="btn tg-btn">Перейти в закрытый канал Telegram</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const WEB3FORMS_KEY = "010c4e39-34e6-4931-8a66-6f6a18559844";
+
+    const TARIFFS = {
+        t100: {
+            name: "COOK — Пробник (20 ГБ)",
+            price: "100 ₽",
+            link: "https://t.me/+F-TrKDDNgPgyODNi"
+        },
+        t250: {
+            name: "COOK PLUS — Базовый (200 ГБ)",
+            price: "250 ₽",
+            link: "https://t.me/+ca47-nfrsfEzY2Ey"
+        },
+        t500: {
+            name: "COOK PREMIUM — Максимальный (500 ГБ)",
+            price: "500 ₽",
+            link: "https://t.me/+BC7Vnl7ymKw1NjBi"
+        }
+    };
+
+    let currentTariff = null;
+    let selectedFile = null;
+
+    // Переключение вкладок Тарифы / Пример
+    function switchTab(tab) {
+        const isTariffs = tab === "tariffs";
+        document.getElementById("sectionTariffs").classList.toggle("active", isTariffs);
+        document.getElementById("sectionExamples").classList.toggle("active", !isTariffs);
+        document.getElementById("tabBtnTariffs").classList.toggle("active", isTariffs);
+        document.getElementById("tabBtnExamples").classList.toggle("active", !isTariffs);
+
+        // При уходе со вкладки примеров ставим видео на паузу
+        if (isTariffs) {
+            [1, 2, 3].forEach(num => {
+                const v = document.getElementById("vid" + num);
+                if (v) v.pause();
+            });
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Снятие блюра и запуск выбранного видео
+    function revealAndPlay(index) {
+        const wrap = document.getElementById("wrap" + index);
+        const video = document.getElementById("vid" + index);
+        const status = document.getElementById("status" + index);
+
+        // Ставим на паузу остальные видео
+        [1, 2, 3].forEach(num => {
+            if (num !== index) {
+                const other = document.getElementById("vid" + num);
+                if (other) other.pause();
+            }
+        });
+
+        wrap.classList.add("unblurred");
+        if (!status.classList.contains("error")) {
+            status.textContent = "Воспроизведение...";
+        }
+
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(err => {
+                console.warn("Автозапуск заблокирован, используйте кнопку Play на плеере:", err);
+                if (!status.classList.contains("error")) {
+                    status.textContent = "Нажмите ▶ на нижней панели плеера";
+                }
+            });
+        }
+    }
+
+    function handleVideoError(index) {
+        const status = document.getElementById("status" + index);
+        status.classList.add("error");
+        status.textContent = "Файл video" + index + ".mp4 не найден или формат не поддерживается браузером (нужен MP4 H.264)";
+    }
+
+    function openPayment(key) {
+        currentTariff = TARIFFS[key];
+        selectedFile = null;
+        document.getElementById("checkFile").value = "";
+        document.getElementById("tgUser").value = "";
+        document.getElementById("fileStatus").textContent = "Скриншот (JPG, PNG) или PDF из банка";
+        document.getElementById("fileStatus").style.color = "#9ca3af";
+        document.getElementById("errorMsg").style.display = "none";
+        document.getElementById("whyNote").classList.remove("open");
+
+        document.getElementById("modalTitle").textContent = currentTariff.name;
+        document.getElementById("modalPrice").textContent = currentTariff.price;
+
+        document.getElementById("stepPay").style.display = "block";
+        document.getElementById("stepSuccess").style.display = "none";
+        document.getElementById("paymentModal").classList.add("active");
+    }
+
+    function closePayment() {
+        document.getElementById("paymentModal").classList.remove("active");
+    }
+
+    function toggleWhy() {
+        document.getElementById("whyNote").classList.toggle("open");
+    }
+
+    function copyCard() {
+        navigator.clipboard.writeText("2204310312710703");
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Скопировано! ✓";
+        setTimeout(() => {
+            btn.textContent = "2204 3103 1271 0703 📋";
+        }, 2000);
+    }
+
+    function handleFileSelect(input) {
+        if (input.files && input.files[0]) {
+            selectedFile = input.files[0];
+            const status = document.getElementById("fileStatus");
+            status.textContent = "Выбран файл: " + selectedFile.name;
+            status.style.color = "#10b981";
+            document.getElementById("errorMsg").style.display = "none";
+        }
+    }
+
+    async function submitCheck() {
+        let tgUser = document.getElementById("tgUser").value.trim();
+        const errorBox = document.getElementById("errorMsg");
+
+        if (!tgUser || tgUser.length < 3 || !selectedFile) {
+            errorBox.textContent = "Укажите ваш @username в Telegram и прикрепите файл чека.";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        if (!tgUser.startsWith("@")) {
+            tgUser = "@" + tgUser;
+        }
+
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.textContent = "Отправка данных...";
+
+        const mskTime = new Date().toLocaleString("ru-RU", {
+            timeZone: "Europe/Moscow",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        }) + " (МСК)";
+
+        try {
+            const payload = {
+                access_key: WEB3FORMS_KEY,
+                subject: "Оплата: " + currentTariff.name + " от " + tgUser,
+                "Telegram покупателя": tgUser,
+                "Тариф и сумма": currentTariff.name + " — " + currentTariff.price,
+                "Дата и время оплаты": mskTime,
+                "Имя файла чека": selectedFile.name
+            };
+
+            await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+        } catch (e) {
+            console.error(e);
+        }
+
+        btn.disabled = false;
+        btn.textContent = "Подтвердить оплату и получить ссылку";
+
+        document.getElementById("stepPay").style.display = "none";
+        document.getElementById("successPlanName").textContent = currentTariff.name;
+        document.getElementById("tgChannelLink").href = currentTariff.link;
+        document.getElementById("stepSuccess").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
