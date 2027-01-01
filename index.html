@@ -379,7 +379,7 @@
             margin-top: 4px;
         }
 
-        /* Модальное окно оплаты */
+        /* Модальные окна */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -401,7 +401,7 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 20px;
-            max-width: 460px;
+            max-width: 480px;
             width: 100%;
             padding: 26px 24px;
             position: relative;
@@ -459,6 +459,116 @@
             font-weight: 700;
             cursor: pointer;
             font-size: 14px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .copy-phone:hover {
+            background: #283146;
+            border-color: #465373;
+        }
+
+        /* Стили для бесплатного тарифа и копирования */
+        .free-block {
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .free-block p {
+            margin-bottom: 10px;
+        }
+
+        .copy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 8px 0 14px;
+        }
+
+        .copy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #0e1118;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .copy-item:hover {
+            border-color: #465373;
+            background: #161b26;
+        }
+
+        .copy-item.copied {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .copy-badge {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .copy-item.copied .copy-badge {
+            color: var(--success);
+        }
+
+        .tg-copy-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1f2636;
+            border: 1px solid #323c54;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tg-copy-inline:hover {
+            background: #283146;
+            border-color: #465373;
+        }
+
+        .tg-copy-inline.copied {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--success);
+        }
+
+        .free-warning {
+            background: rgba(229, 9, 20, 0.12);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #f3f4f6;
+            margin: 12px 0;
+            line-height: 1.45;
+        }
+
+        .free-timer {
+            background: #0e1118;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 10px;
         }
 
         .input-group {
@@ -611,6 +721,18 @@
         <h2 class="section-title">Выберите подходящий тариф</h2>
 
         <div class="grid">
+            <div class="plan-card">
+                <div class="plan-name">COOK FREE — Бесплатный</div>
+                <div class="plan-volume">Стартовый пак контента</div>
+                <div class="plan-price">0 ₽ <span>/ за задания</span></div>
+                <ul class="plan-desc">
+                    <li>Получение доступа за 10 комментариев в TikTok</li>
+                    <li>Понятная инструкция с готовыми шаблонами</li>
+                    <li>Выдача архива в Telegram до 15 минут</li>
+                </ul>
+                <button type="button" class="btn btn-outline" onclick="openFreeModal()">Получить бесплатно</button>
+            </div>
+
             <div class="plan-card">
                 <div class="plan-name">COOK — Пробник</div>
                 <div class="plan-volume">20 ГБ интересного контента</div>
@@ -769,6 +891,70 @@
     </div>
 </div>
 
+<!-- Модальное окно бесплатного тарифа -->
+<div class="modal-overlay" id="freeModal">
+    <div class="modal">
+        <button type="button" class="close-btn" onclick="closeFreeModal()">&times;</button>
+
+        <h3 style="font-size: 20px; margin-bottom: 12px;">🎁 Как получить бесплатный архив?</h3>
+
+        <div class="free-block">
+            <p>
+                Всего <strong>10 комментариев в TikTok</strong> по запросам:<br>
+                <span style="color: #ff4d57; font-weight: 600;">дэтскоепитаниэ, детскоепитаниэ</span>, и похожим.
+            </p>
+
+            <p style="margin-bottom: 4px;">
+                <strong>Примеры комментариев:</strong> <span style="color: var(--muted); font-size: 12.5px;">(СКОПИРУЙ 👇)</span>
+            </p>
+            <div class="copy-list">
+                <button type="button" class="copy-item" onclick="copyTextBtn(this, '@lsdirp Топ💟')">
+                    <span>@lsdirp Топ💟</span>
+                    <span class="copy-badge">📋 Копировать</span>
+                </button>
+                <button type="button" class="copy-item" onclick="copyTextBtn(this, '@lsdirp С новым годом 🎄')">
+                    <span>@lsdirp С новым годом 🎄</span>
+                    <span class="copy-badge">📋 Копировать</span>
+                </button>
+                <button type="button" class="copy-item" onclick="copyTextBtn(this, '@lsdirp Самый классный контент💞')">
+                    <span>@lsdirp Самый классный контент💞</span>
+                    <span class="copy-badge">📋 Копировать</span>
+                </button>
+            </div>
+
+            <p style="margin-bottom: 4px;">
+                Также под <strong>5 комментариями про lsdirp</strong> напишите:
+            </p>
+            <div class="copy-list">
+                <button type="button" class="copy-item" onclick="copyTextBtn(this, 'рил выдали')">
+                    <span>рил выдали</span>
+                    <span class="copy-badge">📋 Копировать</span>
+                </button>
+                <button type="button" class="copy-item" onclick="copyTextBtn(this, 'реально дали')">
+                    <span>реально дали</span>
+                    <span class="copy-badge">📋 Копировать</span>
+                </button>
+            </div>
+
+            <p>❤️ Не забудьте лайкнуть свои и чужие комментарии про <strong>@lsdirp</strong>!</p>
+
+            <p style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span>📸 Скриншоты отправляйте в TG:</span>
+                <button type="button" class="tg-copy-inline" onclick="copyInlineTg(this, '@cutekaterin')">@cutekaterin 📋</button>
+            </p>
+
+            <div class="free-warning">
+                ⚠️ <strong>Важно:</strong> должны быть выполнены все пункты, иначе придётся вернуться и исправить недочёты, выдаю только тем, кто сделал всё по инструкции!
+            </div>
+
+            <div class="free-timer">
+                ⏱️ <strong style="color: #fff;">Выдача пака — до 15 минут.</strong><br>
+                Стараемся отвечать как можно быстрее 🚀
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     const WEB3FORMS_KEY = "010c4e39-34e6-4931-8a66-6f6a18559844";
 
@@ -801,7 +987,6 @@
         document.getElementById("tabBtnTariffs").classList.toggle("active", isTariffs);
         document.getElementById("tabBtnExamples").classList.toggle("active", !isTariffs);
 
-        // При уходе со вкладки примеров ставим видео на паузу
         if (isTariffs) {
             [1, 2, 3].forEach(num => {
                 const v = document.getElementById("vid" + num);
@@ -817,7 +1002,6 @@
         const video = document.getElementById("vid" + index);
         const status = document.getElementById("status" + index);
 
-        // Ставим на паузу остальные видео
         [1, 2, 3].forEach(num => {
             if (num !== index) {
                 const other = document.getElementById("vid" + num);
@@ -845,6 +1029,40 @@
         const status = document.getElementById("status" + index);
         status.classList.add("error");
         status.textContent = "Файл video" + index + ".mp4 не найден или формат не поддерживается браузером (нужен MP4 H.264)";
+    }
+
+    // Модальное окно бесплатного тарифа
+    function openFreeModal() {
+        document.getElementById("freeModal").classList.add("active");
+    }
+
+    function closeFreeModal() {
+        document.getElementById("freeModal").classList.remove("active");
+    }
+
+    // Копирование комментариев по клику
+    function copyTextBtn(btn, text) {
+        navigator.clipboard.writeText(text);
+        const badge = btn.querySelector(".copy-badge");
+        btn.classList.add("copied");
+        badge.textContent = "Скопировано! ✓";
+
+        setTimeout(() => {
+            btn.classList.remove("copied");
+            badge.textContent = "📋 Копировать";
+        }, 1800);
+    }
+
+    // Копирование @cutekaterin по клику
+    function copyInlineTg(btn, text) {
+        navigator.clipboard.writeText(text);
+        btn.classList.add("copied");
+        btn.textContent = "Скопировано! ✓";
+
+        setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = text + " 📋";
+        }, 1800);
     }
 
     function openPayment(key) {
